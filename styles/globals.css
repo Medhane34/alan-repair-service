@@ -1,3 +1,57 @@
 @import "tailwindcss";
 
-@config "../tailwind.config.js"
+@plugin "tailwindcss-animate";
+/* HeroUI usually handles its own animations, but we can keep this for the icons */
+
+@custom-variant dark (&:is(.dark *));
+
+/* This is the most important line to keep your brand config alive */
+@config "../tailwind.config.js";
+
+:root {
+
+
+
+  
+  /* Physical Properties */
+  --radius: 12px; /* Your 'handy' radius */
+  
+  /* Map shadcn variables to your Industrial Brand colors */
+  --background: #ffffff;
+  --foreground: #0f172a; /* secondary.800 */
+  
+  --primary: #fbbf24; /* brand.400 (Safety Yellow) */
+  --primary-foreground: #0f172a;
+
+  --secondary: #f1f5f9; /* secondary.50 */
+  --secondary-foreground: #1e293b;
+
+  --border: #e2e8f0; /* secondary.100 */
+  --ring: #fbbf24;
+}
+
+.dark {
+  --background: #0f172a; /* secondary.800 */
+  --foreground: #ffffff;
+
+  --primary: #fbbf24; /* brand.400 */
+  --primary-foreground: #0f172a;
+
+  --secondary: #1e293b; /* secondary.700 */
+  --secondary-foreground: #ffffff;
+
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  * {
+    /* Ensure borders use your industrial navy/border color */
+    @apply border-secondary-100 dark:border-secondary-700;
+  }
+  html {
+  scroll-behavior: smooth;
+}
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
