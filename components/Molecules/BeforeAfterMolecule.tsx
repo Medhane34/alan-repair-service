@@ -12,25 +12,26 @@ import { slideUp } from '@/lib/motion'
 
 const PROJECTS = [
   {
+    id: 'PRJ-101',
+    title: "Plumbing Installation",
+    location: "Ohio, Columbus",
+    duration: "4.2 Hours",
+    complexity: "Medium",
+    before: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=2070", // Example replacement
+    after: "https://images.unsplash.com/photo-1504148455328-c376907d081c?q=80&w=2127",
+    specs: ["Copper Repiping", "PEX Manifold", "Pressure Testing"]
+  },
+  {
     id: 'PRJ-102',
     title: "Kitchen Electrical Overhaul",
-    location: "Austin, TX",
+    location: "Ohio, Columbus",
     duration: "6.5 Hours",
     complexity: "High",
     before: "/gallery/kitchen-before.jpg",
     after: "/gallery/kitchen-after.jpg",
     specs: ["UL-Listed Conduit", "Lutron Dimmers", "Panel Balance"]
   },
-  {
-    id: 'PRJ-103',
-    title: "Plumbing Installation",
-    location: "Austin, TX",
-    duration: "4.2 Hours",
-    complexity: "Medium",
-    before: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=2070", // Example replacement
-    after: "https://images.unsplash.com/photo-1504148455328-c376907d081c?q=80&w=2127",
-    specs: ["Copper Repiping", "PEX Manifold", "Pressure Testing"]
-  }
+  
 ]
 
 export default function ProjectGalleryOrganism() {

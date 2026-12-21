@@ -18,13 +18,13 @@ const REASONS = [
     icon: Zap
   },
   {
-    id: 'USP-02',
-    title: "Liability Coverage",
-    value: 2,
-    suffix: "M+",
-    desc: "Fully bonded and insured for absolute protection of your high-value assets.",
-    icon: ShieldCheck
-  },
+  id: 'USP-02', // Updated ID to maintain sequence
+  title: "OCILB Licensed",
+  value: 100,
+  suffix: "%",
+  desc: "Master-level engineering. Every technician is vetted and holds current state-level master trade licenses.",
+  icon: Award // Replace ShieldCheck with a Lucide 'Award' or 'HardHat' icon
+},
   {
     id: 'USP-03',
     title: "Response Velocity",

@@ -80,7 +80,7 @@ export default function AboutOrganism({
                                 {experienceYears}<span className="text-xl ml-1">+</span>
                             </motion.div>
                             <div className="text-xs uppercase font-black tracking-tight leading-tight mt-1 opacity-90">
-                                Years of Reliable<br/>Service in Texas
+                                Years of Reliable<br/>Service in Ohio
                             </div>
                         </motion.div>
                     </motion.div>
@@ -105,10 +105,7 @@ export default function AboutOrganism({
                             className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4"
                         >
                             {[
-                                { 
-                                    icon: <ShieldCheckIcon size={20}  />, 
-                                    text: "Fully Licensed & Insured" 
-                                },
+                               
                                 { 
                                     icon: <SettingsIcon size={20}  />, 
                                     text: "Professional Grade Equipment" 

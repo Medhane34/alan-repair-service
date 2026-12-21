@@ -2,7 +2,7 @@
 
 import React from 'react'
 import { Accordion, AccordionItem } from "@heroui/accordion"
-import { HelpCircle, MessageSquare, ShieldCheck, Zap } from 'lucide-react'
+import { HardHat, HelpCircle, MessageSquare, ShieldCheck, Zap } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 // Atoms
@@ -16,10 +16,10 @@ const FAQS = [
     icon: Zap
   },
   {
-    title: "Are you fully bonded and insured for structural work?",
-    content: "Yes. We carry a $2M general liability policy and full bonding. We provide digital copies of our credentials upon request before any work begins.",
-    icon: ShieldCheck
-  },
+  title: "Do your deployments follow the latest Ohio Building Codes?",
+  content: "Absolutely. Every electrical, plumbing, and HVAC installation we perform is engineered to meet or exceed current OCILB standards and local Columbus municipal codes. We prioritize safety and technical integrity in every mission.",
+  icon: HardHat // Or keep a similar "Authority" icon like ShieldCheck or Scale
+},
   {
     title: "What does the 'Zero-Recall' guarantee cover?",
     content: "It means we do it right the first time. If a repair fails due to our craftsmanship within 12 months, we return and fix it with zero labor costs to you.",

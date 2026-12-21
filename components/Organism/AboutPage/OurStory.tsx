@@ -65,7 +65,7 @@ export default function OurStoryOrganism() {
                 transition={{ delay: 0.2 }}
             >
                 <p className="text-lg font-medium text-secondary-900 dark:text-white">
-                  HandyPro was born from a singular realization: Residential maintenance lacked the precision of industrial engineering.
+                  Alan Repair Service was born from a singular realization: Residential maintenance lacked the precision of industrial engineering.
                 </p>
                 
                 <p>

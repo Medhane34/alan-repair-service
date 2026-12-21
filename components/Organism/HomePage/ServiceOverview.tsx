@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowUpRight, X, ArrowRight } from 'lucide-react'
+import { ArrowUpRight, X, ArrowRight, ThermometerSnowflake } from 'lucide-react'
 import Link from 'next/link'
 
 // Components
@@ -45,11 +45,11 @@ export default function ServiceMosaicOrganism() {
       size: 'normal',
     },
     {
-      id: 'smart-home-installation',
-      title: 'Smart Home Installation',
-      desc: 'Integrate the latest smart home technology for convenience, security, and energy efficiency.',
-      Icon: LightbulbIcon,
-      tags: ['Modern', 'Tech'],
+      id: 'hvac-refrigeration',
+      title: 'Heating & Cooling Systems',
+      desc: 'Expert heater service, commercial fridge installation, and full HVAC maintenance for optimal climate control.',
+      Icon: ThermometerSnowflake, // Updated icon for HVAC/Cooling
+      tags: ['Industrial', 'HVAC'],
       size: 'wide',
     },
    

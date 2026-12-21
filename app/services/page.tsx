@@ -7,6 +7,16 @@ import EquipmentToolboxOrganism from "@/components/Organism/ServicePage/ToolBox"
 import WhyUsOrganism from "@/components/Organism/ServicePage/WhyUs";
 import { title } from "@/components/primitives";
 import { Zap, Settings, CheckCircle } from "lucide-react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: 'Expert Electrical, HVAC & Plumbing Services | Columbus, OH',
+  description: 'From grid modernization to thermal system deployment. Explore our OCILB-compliant service arsenal for high-performance properties.',
+  alternates: {
+    canonical: 'https://alanrepairservice.com/services',
+  },
+  keywords: ['Electrical panel upgrade', 'HVAC Columbus', 'drain cleaning', 'fridge repair', 'Columbus plumbing'],
+};
 
 export default function ServicePage() {
   return (

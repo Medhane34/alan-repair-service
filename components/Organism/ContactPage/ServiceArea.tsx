@@ -27,8 +27,8 @@ export default function ServiceAreaMapOrganism() {
               <div>
                 <h4 className="text-[10px] font-black text-secondary-400 uppercase tracking-widest mb-2">HQ Address</h4>
                 <p className="text-secondary-700 dark:text-secondary-300 font-bold">
-                  8901 Industrial Way, Suite 400<br/>
-                  Austin, TX 78744
+                  841 South  Yearling rd<br/>
+                   Columbus oh 43213
                 </p>
                 <a href="#" className="inline-flex items-center gap-2 mt-2 text-brand-600 dark:text-brand-500 text-sm font-black uppercase hover:underline">
                   Get Directions <ExternalLink size={14} />

@@ -10,17 +10,9 @@ import { fontSans } from "@/config/fonts";
 import { Navbar } from "@/components/navbar";
 import FooterOrganism from "@/components/Organism/shared/Footer";
 import NavbarOrganism from "@/components/Organism/shared/Navbar";
+import ChatSupportWidget from "@/components/Molecules/ChatSupport";
 
-export const metadata: Metadata = {
-  title: {
-    default: siteConfig.name,
-    template: `%s - ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  icons: {
-    icon: "/favicon.ico",
-  },
-};
+
 
 export const viewport: Viewport = {
   themeColor: [
@@ -28,6 +20,20 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "black" },
   ],
 };
+
+export const metadata: Metadata = { // This line is causing the redeclaration error
+  metadataBase: new URL('https://alanrepairservice.com'),
+  openGraph: {
+    siteName: 'Alan Repair Service',
+    type: 'website',
+    locale: 'en_US',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
 
 export default function RootLayout({
   children,
@@ -49,6 +55,7 @@ export default function RootLayout({
             <main className="">
               {children}
             </main>
+            <ChatSupportWidget/>
             <FooterOrganism/>
           </div>
         </Providers>

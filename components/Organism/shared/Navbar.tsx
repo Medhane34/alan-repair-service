@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, Fragment } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { Menu, X, Phone, ChevronDown } from 'lucide-react'
@@ -8,6 +8,7 @@ import { Menu, X, Phone, ChevronDown } from 'lucide-react'
 // Atoms & Components
 import ButtonAtom from '@/components/Atoms/ButtonAtoms'
 import { ThemeSwitch } from '@/components/theme-switch'
+import Image from 'next/image'
 // Assuming ThemeSwitcher is already built as per your instruction
 
 
@@ -46,12 +47,28 @@ export default function NavbarOrganism() {
           
           {/* LOGO */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 bg-brand-400 flex items-center justify-center rounded-sm rotate-3 group-hover:rotate-0 transition-transform">
+            {/* <div className="w-10 h-10 bg-brand-400 flex items-center justify-center rounded-sm rotate-3 group-hover:rotate-0 transition-transform">
                <span className="font-black text-secondary-900 text-xl">H</span>
             </div>
             <span className={`text-2xl font-black tracking-tighter uppercase ${isScrolled || 'dark' ? 'text-white' : 'text-secondary-900'} dark:text-white`}>
                 Handy<span className="text-brand-400">Pro</span>
-            </span>
+            </span> */}
+            <div className="relative w-48 h-12 md:w-56 md:h-14 transition-transform duration-300 group-hover:scale-105">
+               <Image 
+                 src="/alanlogo.png" // Update with your actual path
+                 alt="Alan Repair Service Logo"
+                 fill
+                 className="object-contain block dark:hidden"
+                 priority
+               />
+               <Image 
+                 src="/alanlogo.png" // Update with your actual path for dark mode
+                 alt="Alan Repair Service Logo"
+                 fill
+                 className="object-contain hidden dark:block"
+                 priority
+               />
+            </div>
           </Link>
 
           {/* DESKTOP NAV */}
@@ -110,7 +127,30 @@ export default function NavbarOrganism() {
           >
             <div className="space-y-12">
               <div className="flex justify-between items-center">
-                <span className="text-2xl font-black text-white italic">HANDY<span className="text-brand-400">PRO</span></span>
+                 <Link href="/" className="flex items-center gap-2 group">
+            {/* <div className="w-10 h-10 bg-brand-400 flex items-center justify-center rounded-sm rotate-3 group-hover:rotate-0 transition-transform">
+               <span className="font-black text-secondary-900 text-xl">H</span>
+            </div>
+            <span className={`text-2xl font-black tracking-tighter uppercase ${isScrolled || 'dark' ? 'text-white' : 'text-secondary-900'} dark:text-white`}>
+                Handy<span className="text-brand-400">Pro</span>
+            </span> */}
+            <div className="relative w-48 h-12 md:w-56 md:h-14 transition-transform duration-300 group-hover:scale-105">
+               <Image 
+                 src="/alanlogo2.png" // Update with your actual path
+                 alt="Alan Repair Service Logo"
+                 fill
+                 className="object-contain block dark:hidden"
+                 priority
+               />
+               <Image 
+                 src="/alanlogo.png" // Update with your actual path for dark mode
+                 alt="Alan Repair Service Logo"
+                 fill
+                 className="object-contain hidden dark:block"
+                 priority
+               />
+            </div>
+          </Link>
                 <button onClick={() => setIsMobileMenuOpen(false)} className="text-brand-400 p-2">
                   <X size={32} />
                 </button>
@@ -135,7 +175,7 @@ export default function NavbarOrganism() {
                <div className="p-6 bg-white/5 rounded-handy border border-white/10">
                   <span className="text-[10px] font-black text-brand-400 uppercase tracking-widest block mb-2">Immediate Dispatch</span>
                   <a href="tel:123" className="text-2xl font-black text-white flex items-center gap-3">
-                    <Phone className="text-brand-400" /> 1-800-HANDY-PRO
+                    <Phone className="text-brand-400" /> +1 (614) 316-0209
                   </a>
                </div>
                <ButtonAtom variant="primary" fullWidth size="lg">Get Free Quote</ButtonAtom>

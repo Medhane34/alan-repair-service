@@ -4,7 +4,15 @@ import ServiceAreaMapOrganism from "@/components/Organism/ContactPage/ServiceAre
 import HeroOrganism from "@/components/Organism/HeroSection";
 import ContactFormOrganism from "@/components/Organism/shared/ContactForm";
 import { title } from "@/components/primitives";
+import { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: 'Contact Dispatch | Schedule Alan Repair Service Columbus',
+  description: 'Initiate dispatch for critical repairs. 24/7 emergency service available for electrical, plumbing, and thermal system failures.',
+  alternates: {
+    canonical: 'https://alanrepairservice.com/contact',
+  },
+};
 export default function ContactPage() {
   return (
     <><HeroOrganism

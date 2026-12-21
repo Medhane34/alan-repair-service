@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Zap, Droplets, Hammer, Home, ArrowRight, Settings2 } from 'lucide-react'
+import { Zap, Droplets, ThermometerSnowflake, ArrowRight, Settings2 } from 'lucide-react'
 
 // Atoms
 import ButtonAtom from '@/components/Atoms/ButtonAtoms'
@@ -11,35 +11,71 @@ const CATEGORIES = [
   { id: 'all', label: 'All Systems', icon: Settings2 },
   { id: 'electrical', label: 'Electrical', icon: Zap },
   { id: 'plumbing', label: 'Plumbing', icon: Droplets },
-  { id: 'structural', label: 'Structural', icon: Hammer },
+  { id: 'hvac', label: 'Heating & Cooling', icon: ThermometerSnowflake },
 ]
 
 const SERVICES_DATA = [
+  // --- HEATING & COOLING SYSTEMS ---
   {
-    id: 'SVC-EL-01',
-    category: 'electrical',
-    title: 'Panel Upgrades',
-    desc: 'Full service entrance and circuit breaker panel modernization.',
-    tags: ['Safety', 'Code-Compliant'],
+    id: 'SVC-HV-01',
+    category: 'hvac',
+    title: 'HVAC Deployment',
+    desc: 'Precision installation and calibration of high-efficiency heating and cooling units for Ohio climates.',
+    tags: ['OCILB-Compliant', 'Efficiency'],
+    urgency: 'Emergency'
+  },
+  {
+    id: 'SVC-HV-02',
+    category: 'hvac',
+    title: 'Commercial Refrigeration',
+    desc: 'Industrial-grade fridge and walk-in cooler maintenance and technical repair for commercial facilities.',
+    tags: ['Industrial', 'Refrigeration'],
     urgency: 'Standard'
   },
   {
-    id: 'SVC-PL-04',
+    id: 'SVC-HV-03',
+    category: 'hvac',
+    title: 'Heater Calibration',
+    desc: 'Comprehensive seasonal diagnostics and furnace optimization to ensure reliable winter performance.',
+    tags: ['Safety-First', 'Performance'],
+    urgency: 'Standard'
+  },
+  
+  // --- ELECTRICAL ---
+  {
+    id: 'SVC-EL-01',
+    category: 'electrical',
+    title: 'Grid Modernization',
+    desc: 'Complete service entrance upgrades and circuit breaker panel replacements to meet modern power demands.',
+    tags: ['OCILB-Compliant', 'Safety'],
+    urgency: 'Standard'
+  },
+  {
+    id: 'SVC-EL-02',
+    category: 'electrical',
+    title: 'Critical Wiring',
+    desc: 'Troubleshooting and repair of complex electrical circuits and high-voltage residential infrastructure.',
+    tags: ['Master-Tech', 'Diagnostics'],
+    urgency: 'Emergency'
+  },
+
+  // --- PLUMBING ---
+  {
+    id: 'SVC-PL-01',
     category: 'plumbing',
     title: 'Fluid Logistics',
-    desc: 'Advanced leak detection and copper/PEX repiping solutions.',
+    desc: 'Advanced leak detection, copper/PEX repiping, and main water line deployments for regional properties.',
     tags: ['Precision', 'High-Pressure'],
     urgency: 'Emergency'
   },
   {
-    id: 'SVC-ST-09',
-    category: 'structural',
-    title: 'Load-Bearing Repair',
-    desc: 'Structural carpentry and drywall restoration for industrial stability.',
-    tags: ['Heavy-Duty', 'Frame'],
+    id: 'SVC-PL-02',
+    category: 'plumbing',
+    title: 'Industrial Drainage',
+    desc: 'Technical snake services and hydro-jetting for main lines and residential waste systems.',
+    tags: ['Clean-Site', 'Heavy-Duty'],
     urgency: 'Standard'
   },
-  // Add more as needed...
 ]
 
 export default function ServiceGridOrganism() {
@@ -55,19 +91,19 @@ export default function ServiceGridOrganism() {
         
         {/* MECHANICAL FILTER BAR */}
         <div className="flex justify-center mb-16">
-          <div className="inline-flex p-1.5 bg-secondary-100 dark:bg-secondary-800 rounded-handy border-2 border-secondary-200 dark:border-white/5 relative">
+          <div className="inline-flex p-1.5 bg-secondary-100 dark:bg-secondary-800 rounded-handy border-2 border-secondary-200 dark:border-white/5 relative overflow-x-auto md:overflow-visible max-w-full">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setFilter(cat.id)}
-                className={`relative px-6 py-3 flex items-center gap-3 z-10 transition-colors duration-300 ${
+                className={`relative px-4 md:px-6 py-3 flex items-center gap-3 z-10 transition-colors duration-300 whitespace-nowrap ${
                   filter === cat.id 
                     ? 'text-secondary-900' 
                     : 'text-secondary-500 dark:text-secondary-400 hover:text-secondary-900 dark:hover:text-white'
                 }`}
               >
                 <cat.icon size={18} />
-                <span className="text-[11px] font-black uppercase tracking-widest">{cat.label}</span>
+                <span className="text-[10px] md:text-[11px] font-black uppercase tracking-widest">{cat.label}</span>
                 
                 {filter === cat.id && (
                   <motion.div
