@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function SitePausedPage() {
   return (
-    <section className="flex min-h-[70vh] items-center justify-center px-6 py-20">
+    <section className="flex min-h-screen items-center justify-center px-6 py-20">
       <div className="mx-auto flex max-w-xl flex-col items-center text-center">
         <div className="mb-8 flex h-20 w-20 items-center justify-center rounded-full bg-secondary-100 dark:bg-white/10">
           <Lock className="h-9 w-9 text-brand-500" aria-hidden="true" />
