@@ -2,24 +2,24 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 /**
- * Site activation switch.
+ * Site activation switch (maintenance / lock mode).
  *
- * SITE_ACTIVE=true  -> the full official site is live.
- * anything else     -> every public page shows /site-paused instead.
+ * The site is ACTIVE by default (for example when SITE_ACTIVE is not set).
+ * Set SITE_ACTIVE=false in the hosting environment to show the lock page
+ * (/site-paused) on every public page. Set it to true, or remove it, to bring
+ * the full official site back. Restart or redeploy after any change.
  *
- * Set SITE_ACTIVE=true in your hosting environment (Vercel: Project Settings
- * -> Environment Variables) to unlock the site. Redeploy or restart the server
- * after you change the value.
+ * Full guide: docs/SITE-MAINTENANCE-MODE.md
  */
 function isSiteActive() {
-  return process.env.SITE_ACTIVE === "true";
+  return process.env.SITE_ACTIVE !== "false";
 }
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (isSiteActive()) {
-    // Do not show the lock page once the site is paid and active.
+    // Do not show the lock page while the site is active.
     if (pathname === "/site-paused") {
       return NextResponse.redirect(new URL("/", request.url));
     }
